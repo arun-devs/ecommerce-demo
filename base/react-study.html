@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        // const btn=(
+        //     <div> 
+        //         <button>Good JOB!</button>
+        //         <p>My Name is Arun</p>
+                
+        //     </div>
+            
+        // )
+function UserInp(){
+          return (
+            <>
+            <input type="text" 
+            placeholder="Enter the text"/>
+           
+            <button>Send Chat</button> 
+            
+            </>
+          );
+        };
+//if loop outside jsx    
+        function ChatInfo({sender,message}){
+          // if (sender=="user" ) return(
+          //   <div>
+             
+          //       {message}
+          //    <img src="user.png" width="50px"/>
+          //   </div>
+          // )
+          // return(
+          //   <div>
+          //    <img src="robot.png" width="50px"/>
+          //     {message}
+          //   </div> 
+
+
+
+            // <div>
+            //     {sender=="user" }&&(
+            //     {message}
+            //   <img src="user.png" width="50px"/>)
+              
+                
+            //   <>
+            //   <img src="robot.png" width="50px"/>
+            //    {message}
+            //   </> 
+              
+            // </div>
+            
+
+            return(
+           
+           
+                 <div>
+                   {sender==='robot' &&(
+                  <img src="robot.png" width="50px"/>
+                    )}
+                  {message}
+
+                  {sender==='user' &&(
+                  <img src="user.png" width="50px"/>
+                    )}
+                
+          
+            </div>
+           
+            
+           
+            
+      
+        )};
+
+        function sendMessageComp(){
+          const [actualMsg,setactualMsg]=react.usestate()
+          return(
+           console.log("message added!")
+          )
+        }
+function Messages(){
+
+
+  const Messages=[
+          { message:"Hey how are you????..",
+            sender:"user",
+            id:"id1"
+          },
+          { message:"fine dear",
+            sender:"robot",
+            id:"id2"
+          },
+          { message:"u had food",
+            sender:"user",
+            id:"id3"
+          },
+          { message:"i need to go",
+            sender:"robot",
+            id:"id4"
+          }
+    
+      ] ;
+     return (
+      <>
+          <button onClick={sendMessageComp}>send message</button> 
+          {Messages.map((Xmsg)=>{return(
+          <ChatInfo 
+            message={Xmsg.message } 
+            sender={Xmsg.sender}
+            key={Xmsg.id}
+          />
+        
+          )
+          })}
+      </>
+      
+     ) 
+}
+       
+       
+        function App(){
+          return(
+             <>
+              <UserInp/>
+              
+              <Messages/>
+          </>
+          )
+         
+          
+
+        }
+        
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App/>);
+    </script>
+  </body>
+</html>

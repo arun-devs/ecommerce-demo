@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+       
+function MessageApp(){
+ const[arrMsg,setArrMsg]=React.useState([]);
+    
+  
+    
+    function handleSendMsg(){
+        setArrMsg([...arrMsg,msg])
+    }
+    
+    
+    // function UserInp(){
+        const[msg,setMsg]=React.useState("")
+        function handleMsg(e){
+            setMsg(e.target.value);
+                        console.log("arry",msg)
+
+        }
+        
+
+    // }
+
+    
+
+
+return(
+            <div>
+                <input type="text" value={msg} placeholder="enter message" onChange={handleMsg}/>
+                <button onClick={handleSendMsg}>SendMessage</button>
+                {arrMsg.map((ars,i)=>(<h1 key={i}>{ars}</h1>))}
+            </div>
+        )
+
+}
+       
+       
+        function App(){
+          return(
+             <>
+             <MessageApp/>
+          </>
+          )
+         
+          
+
+        }
+        
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App/>);
+    </script>
+  </body>
+</html>

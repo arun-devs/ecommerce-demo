@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+       
+function FormSubmit(){
+  const inputtxt=React.useRef()
+  const[xinp,setXinp]=React.useState("")
+
+  function controlledSubmit(e){
+      setXinp(e.target.value)
+      console.log(xinp);
+  };
+
+  function unControlledSubmit(){
+
+    console.log(inputtxt.current.value);
+  };
+
+
+  return(
+    <>
+    <div>
+      <h1>controlled input:</h1><input type="text" value={xinp} onChange={controlledSubmit} placeholder="controlled input"/>
+    </div>
+    <div>
+       <h1>Uncontrolled input:</h1><input type="text" ref={inputtxt}  placeholder="Uncontrolled input"/>  <button onClick={unControlledSubmit}>submit</button>
+    </div>
+   
+    </>
+  );
+};
+
+     
+       
+       
+        function App(){
+          return(
+             <>
+             <FormSubmit/>
+          </>
+          )
+         
+          
+
+        }
+        
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App/>);
+    </script>
+  </body>
+</html>
